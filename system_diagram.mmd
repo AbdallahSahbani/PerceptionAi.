@@ -1,0 +1,72 @@
+flowchart LR
+  subgraph Sources[Bounded Sources]
+    RSS[RSS/News Feeds]
+    SERP[Search (Serper)]
+    RED[Reddit API]
+    X[X API]
+    TT[TikTok/IG API]
+  end
+
+  subgraph Ingestion[Ingestion Layer]
+    CFG[Entity Config
+keywords, thresholds, budgets]
+    ING[Ingestion Worker
+rate limits + filters]
+  end
+
+  subgraph Extraction[Content Extraction Layer]
+    TXT[Text Fetch + HTML Parse]
+    OCR[OCR (overlays/memes)]
+    ASR[ASR (audio->text)]
+    ENR[Enriched Text Blob]
+  end
+
+  subgraph NLP[Processing Layer]
+    NORM[Normalize
+lang detect, dedupe]
+    CLAIM[Claim Extraction
+atomic claims]
+    CANON[Canonicalize
+cluster + represent]
+  end
+
+  subgraph Truth[Truth Layer]
+    GT[Entity Ground Truth
+policy facts + harm weights]
+    NLI[NLI Verification
+entail/contradict/neutral]
+  end
+
+  subgraph Score[Scoring Layer]
+    BM[Belief Mass
+Riemann sum of influence]
+    GR[Growth Rate
+bucket derivative]
+    RF[Reach Factor
+sources+langs+geo]
+    GAP[GapScore
+TruthPenalty×Harm×BM×(1+GR)×RF]
+  end
+
+  subgraph API[API + Dashboard]
+    API1[FastAPI]
+    UI[Dashboard Widgets
+Top Misconceptions, Contradictions,
+Pending Actions, Pipeline Status]
+  end
+
+  Sources --> ING
+  CFG --> ING
+  ING --> TXT
+  ING --> OCR
+  ING --> ASR
+  TXT --> ENR
+  OCR --> ENR
+  ASR --> ENR
+  ENR --> NORM --> CLAIM --> CANON
+  GT --> NLI
+  CANON --> NLI --> GAP
+  CLAIM --> BM --> GAP
+  GR --> GAP
+  RF --> GAP
+  GAP --> API1 --> UI

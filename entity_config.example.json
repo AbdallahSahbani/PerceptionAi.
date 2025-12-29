@@ -1,0 +1,16 @@
+{
+  "entity_id": "dubai_tourism",
+  "entity_name": "Dubai Tourism",
+  "rss_feeds": [
+    "https://news.google.com/rss/search?q=Dubai%20tourism%20rules&hl=en-US&gl=US&ceid=US:en"
+  ],
+  "rss_limit": 10,
+  "serp_queries": [
+    "Dubai tourists dress code rules",
+    "Dubai alcohol rules tourists"
+  ],
+  "serp_limit": 4,
+  "default_language": "en",
+  "min_views_est": 0,
+  "default_views_est": 12000
+}

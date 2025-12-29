@@ -1,0 +1,22 @@
+{
+  "facts": [
+    {
+      "id": "dubai_dress_code_shoulders",
+      "fact_statement": "In Dubai, tourists should dress modestly in public places; shoulders and knees are recommended to be covered in some settings.",
+      "source_url": "https://u.ae/",
+      "harm_weight": 1.2
+    },
+    {
+      "id": "dubai_alcohol_licensed",
+      "fact_statement": "Alcohol is available in Dubai at licensed venues such as hotels, bars, and restaurants; public intoxication is not allowed.",
+      "source_url": "https://u.ae/",
+      "harm_weight": 1.3
+    },
+    {
+      "id": "dubai_arrest_minor",
+      "fact_statement": "Tourists are not automatically arrested for minor unintentional violations; enforcement depends on the specific law and circumstances.",
+      "source_url": "https://u.ae/",
+      "harm_weight": 1.8
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "perception-intel"
+version = "0.1.0"
+description = "Perception Intel backend: bounded ingestion, claim extraction, NLI verification, gap scoring."
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.23",
+  "pydantic>=2.6",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.1",
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "feedparser>=6.0",
+  "langdetect>=1.0.9",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+nli = ["transformers>=4.41", "torch>=2.3"]
+crewai = ["crewai>=0.70", "crewai-tools>=0.12"]
+langgraph = ["langgraph>=0.2", "langchain>=0.2"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
