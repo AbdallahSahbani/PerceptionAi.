@@ -22,4 +22,4 @@ crewai = ["crewai>=0.70", "crewai-tools>=0.12"]
 langgraph = ["langgraph>=0.2", "langchain>=0.2"]
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = {"" = "."}
